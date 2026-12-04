@@ -1,0 +1,73 @@
+# Same as config.toml, but with the service names of docker-compose.yml
+[modbus]
+host = "plc"
+port = 5020
+unit_id = 1
+poll_interval = 1.0
+
+[mqtt]
+host = "mosquitto"
+port = 1883
+prefix = "factory/line1"
+[[points]]
+name = "tank_level"
+table = "input"
+address = 0
+scale = 0.1
+unit = "%"
+deadband = 0.5
+
+[[points]]
+name = "water_temperature"
+table = "input"
+address = 1
+scale = 0.1
+unit = "degC"
+deadband = 0.2
+
+[[points]]
+name = "inflow"
+table = "input"
+address = 2
+scale = 0.1
+unit = "L/min"
+
+[[points]]
+name = "pump_starts"
+table = "input"
+address = 3
+
+[[points]]
+name = "level_setpoint"
+table = "holding"
+address = 0
+scale = 0.1
+unit = "%"
+writable = true
+
+[[points]]
+name = "auto_mode"
+table = "holding"
+address = 1
+writable = true
+
+[[points]]
+name = "pump_on"
+table = "coil"
+address = 0
+writable = true
+
+[[points]]
+name = "drain_open"
+table = "coil"
+address = 1
+
+[[points]]
+name = "high_level_alarm"
+table = "discrete"
+address = 0
+
+[[points]]
+name = "low_level_alarm"
+table = "discrete"
+address = 1

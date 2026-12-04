@@ -1,0 +1,22 @@
+# Simulated PLC + bridge + MQTT broker, no hardware needed
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    command: mosquitto -c /mosquitto-no-auth.conf
+    ports:
+      - "1883:1883"
+
+  plc:
+    build: .
+    command: ["bridge.plc_sim", "--port", "5020"]
+    ports:
+      - "5020:5020"
+
+  bridge:
+    build: .
+    command: ["bridge", "--config", "/config/config.toml"]
+    volumes:
+      - ./docker/config.docker.toml:/config/config.toml:ro
+    depends_on:
+      - mosquitto
+      - plc
